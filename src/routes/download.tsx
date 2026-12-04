@@ -7,8 +7,20 @@ import { APK_URL } from "@/lib/data";
 import { useLanguage } from "@/lib/language";
 import { WhatsAppSupport } from "@/components/WhatsAppSupport";
 import { getDownloadClickId, trackApkDownload, trackDownload } from "@/lib/track";
+import { leadEventId, trackPixelEvent } from "@/lib/pixel";
+import { reportClickToBackend } from "@/lib/attribution";
 
 function startApkDownload() {
+  // Reported before the navigation: `location.assign` tears this document down,
+  // and the pixel's request has to be handed to the browser first. Both callers
+  // go through here — the automatic start and the manual button — so the Lead
+  // follows the APK attempt rather than the page, and the shared event id keeps
+  // a second tap from counting twice.
+  const eventId = leadEventId(getDownloadClickId());
+  trackPixelEvent("Lead", eventId);
+  // The same id, sent to the app backend with the Meta cookies this page has
+  // and the installed app never will. Meta keeps one of the pair.
+  reportClickToBackend(eventId);
   void Promise.race([
     trackApkDownload().catch(() => undefined),
     new Promise<void>(resolve => setTimeout(resolve, 1500)),
@@ -33,6 +45,13 @@ function DownloadPage() {
   const [reference, setReference] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const downloadStarted = useRef(false);
+  // Reaching this page is the intent worth measuring; PageView already fires on
+  // every route from the root, so ViewContent is only meaningful here. Not
+  // gated on `ready`: the visitor arrived either way, and whether a file is
+  // published is the operator's state, not theirs.
+  useEffect(() => {
+    trackPixelEvent("ViewContent");
+  }, []);
   useEffect(() => {
     if (!ready || downloadStarted.current) return;
     downloadStarted.current = true;
