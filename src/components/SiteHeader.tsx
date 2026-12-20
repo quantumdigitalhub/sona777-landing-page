@@ -1,97 +1,147 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { useLanguage } from "@/lib/language";
-import { trackDownload } from "@/lib/track";
+import { ArrowRight, Download, Menu, X } from "lucide-react";
+import { Brand } from "@/components/Brand";
 import { Button } from "@/components/ui/button";
-import { Download, Menu, X } from "lucide-react";
-import horizontalLogo from "@/assets/raja567-horizontal.png";
-import verticalLogo from "@/assets/raja567-stacked.png";
+import { DownloadLink } from "@/components/DownloadLink";
+import { useLanguage } from "@/lib/language";
+import type { Placement } from "@/lib/track";
 
-export function DownloadBtn({ big = false }: { big?: boolean }) {
+export function DownloadBtn({
+  big = false,
+  placement = "header",
+}: {
+  big?: boolean;
+  placement?: Placement;
+}) {
   const { t } = useLanguage();
   return (
-    <Button asChild className={`shadow-none font-bold ${big ? "h-12 px-8 text-base" : "h-10 px-4 text-sm"}`}>
-    <Link
-      to="/download"
-      onClick={() => trackDownload(big ? "hero" : "header")}
-    >
-      <Download aria-hidden /> {t("Download App", "ऐप डाउनलोड करें")}
-    </Link>
+    <Button asChild className={big ? "download-button download-button-hero" : "download-button"}>
+      <DownloadLink placement={placement}>
+        <Download aria-hidden="true" />
+        {t("Download App", "ऐप डाउनलोड करें")}
+        <ArrowRight aria-hidden="true" />
+      </DownloadLink>
     </Button>
   );
 }
 
-const links = [
-  { to: "/charts", label: "Market Charts" },
-  { to: "/", label: "Today's Results" },
-  { to: "/blog", label: "Matka Blog" },
-] as const;
-
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
-  const label = (value: string) => value === "Market Charts" ? t(value, "मार्केट चार्ट") : value === "Today's Results" ? t(value, "आज के परिणाम") : t(value, "मटका ब्लॉग");
+  const navigation = (
+    <>
+      <Link to="/" onClick={() => setOpen(false)}>
+        {t("Home", "होम")}
+      </Link>
+      <Link to="/" hash="about" onClick={() => setOpen(false)}>
+        {t("About Us", "हमारे बारे में")}
+      </Link>
+      <Link to="/charts" onClick={() => setOpen(false)}>
+        {t("Charts", "चार्ट")}
+      </Link>
+      <Link to="/" hash="how" onClick={() => setOpen(false)}>
+        {t("How to Install", "इंस्टॉल कैसे करें")}
+      </Link>
+      <Link to="/" hash="faq" onClick={() => setOpen(false)}>
+        {t("FAQs", "सवाल-जवाब")}
+      </Link>
+    </>
+  );
   return (
-    <header className="sticky top-0 z-20 border-b border-gold/30 bg-background/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:px-4">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
+    <header className="site-header">
+      <div className="header-inner">
+        <Link to="/" aria-label="Madhur 777 home">
+          <Brand />
+        </Link>
+        <nav aria-label={t("Main navigation", "मुख्य नेविगेशन")} className="desktop-navigation">
+          {navigation}
+        </nav>
+        <div className="header-actions">
+          <button
+            type="button"
+            className="language-toggle"
+            onClick={() => setLanguage(language === "en" ? "hi" : "en")}
+            aria-label={language === "en" ? "Switch to Hindi" : "Switch to English"}
+          >
+            {language === "en" ? "हिन्दी" : "English"}
+          </button>
+          <div className="header-download">
+            <DownloadBtn />
+          </div>
+          <button
+            type="button"
+            className="menu-toggle"
             onClick={() => setOpen(!open)}
-            className="shrink-0 shadow-none"
+            aria-label={t(open ? "Close menu" : "Open menu", open ? "मेन्यू बंद करें" : "मेन्यू खोलें")}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
             {open ? <X /> : <Menu />}
-          </Button>
-          <Link to="/" aria-label="Raja567 home" className="block min-w-0 shrink">
-            <img src={horizontalLogo} alt="Raja567" width={2172} height={724} className="h-auto w-32 max-w-full sm:w-44" />
-          </Link>
-        </div>
-        <nav className="hidden gap-6 text-sm font-semibold md:flex">
-          {links.map((l) => (
-            <Link key={l.label} to={l.to} className="hover:text-primary">{label(l.label)}</Link>
-          ))}
-        </nav>
-        <DownloadBtn />
-      </div>
-      <div className="mx-auto flex max-w-6xl justify-end px-3 pb-2 sm:px-4">
-        <div role="group" aria-label="Language / भाषा" className="inline-flex gap-1">
-          <Button size="sm" variant={language === "en" ? "default" : "ghost"} aria-pressed={language === "en"} onClick={() => setLanguage("en")} className="h-7 shadow-none">English</Button>
-          <Button size="sm" variant={language === "hi" ? "default" : "ghost"} aria-pressed={language === "hi"} onClick={() => setLanguage("hi")} className="h-7 shadow-none">हिन्दी</Button>
+          </button>
         </div>
       </div>
       {open && (
-        <nav className="border-t bg-background">
-          <div className="mx-auto max-w-6xl px-4 py-2">
-            {links.map((l) => (
-              <Link key={l.label} to={l.to} onClick={() => setOpen(false)} className="block border-b py-3 font-semibold last:border-0 hover:text-primary">
-                {label(l.label)}
-              </Link>
-            ))}
-          </div>
+        <nav
+          id="mobile-navigation"
+          aria-label={t("Mobile navigation", "मोबाइल नेविगेशन")}
+          className="mobile-navigation"
+        >
+          {navigation}
+          <DownloadBtn />
         </nav>
       )}
+      <svg
+        className="header-wave"
+        viewBox="0 0 1440 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0 40C240-18 365-14 610 28S1120 105 1440 99V0H0Z" fill="currentColor" />
+      </svg>
     </header>
   );
 }
 
 export function SiteFooter() {
   const { t } = useLanguage();
-  const onDownloadPage = useLocation().pathname === "/download";
   return (
     <>
-      <footer className="border-t border-gold/30 bg-muted px-4 py-10 text-center text-xs text-muted-foreground">
-        <Link to="/" aria-label="Raja567 home" className="mx-auto mb-5 block w-28">
-          <img src={verticalLogo} alt="Raja567" width={1236} height={1273} loading="lazy" className="h-auto w-full" />
-        </Link>
-        <p>© 2026 Raja567. For 18+ only..</p>
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <div>
+            <Link to="/" aria-label="Madhur 777 home">
+              <Brand vertical />
+            </Link>
+            <p>
+              {t(
+                "Live results. Market charts. One destination.",
+                "लाइव परिणाम। मार्केट चार्ट। एक ही जगह।",
+              )}
+            </p>
+          </div>
+          <div className="footer-age">
+            <span>18+</span>
+            <p>
+              {t(
+                "For adults only. Play responsibly. Only participate where permitted by local law.",
+                "केवल वयस्कों के लिए। ज़िम्मेदारी से खेलें। केवल वहाँ भाग लें जहाँ स्थानीय कानून अनुमति देता है।",
+              )}
+            </p>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} Madhur 777.</p>
+          <Link to="/" hash="how">
+            {t("Installation steps", "इंस्टॉलेशन के चरण")}
+          </Link>
+          <Link to="/blog">{t("Market guides", "मार्केट गाइड")}</Link>
+        </div>
       </footer>
-      {!onDownloadPage && <><div className="h-16 md:hidden" />
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background p-3 md:hidden">
-        <Button asChild className="h-12 w-full shadow-none"><Link to="/download" onClick={() => trackDownload("sticky_mobile")}><Download />{t("Download App – Free", "ऐप डाउनलोड करें – मुफ़्त")}</Link></Button>
-      </div></>}
+      <div className="h-20 md:hidden" />
+      <div className="mobile-download">
+        <DownloadBtn placement="sticky_mobile" />
+      </div>
     </>
   );
 }

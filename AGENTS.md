@@ -11,8 +11,8 @@
 
 - Use the shared MarketCard for homepage market results and provider chart links, so market presentation and chart destinations stay consistent.
 - Keep language selection in the shared LanguageProvider and persist it after hydration, so navigation preserves the choice without SSR mismatches.
-- Route app-download calls to action to /download; only that page uses APK_URL for the actual file, so installation guidance and missing-file states remain consistent.
-- Use the shared WhatsAppSupport control with WHATSAPP_SUPPORT_URL for both placements; missing contacts show an explicit unavailable message instead of opening an invented chat.
+- Use the shared DownloadLink and APK_URL for direct APK downloads. Keep controls unavailable while APK_URL is unset; do not add a separate download page.
+- Use the shared WhatsAppSupport control with WHATSAPP_SUPPORT_URL for both placements; hide both placements when the support URL is missing or invalid.
 - Keep the result API base in RESULTS_BASE_URL, resolve feed paths relative to it and chart paths against its origin, and load public feeds through the shared server function and Query cache; this prevents duplicated API prefixes and keeps domain changes centralized without browser CORS failures.
 - Show explicit unavailable states rather than dummy results when provider requests or schema validation fail; this prevents invented numbers from being presented as live results.
 - Record CTA IDs before navigation and reuse them for APK attempts; installation references must be explicitly transferred to the app because sideloaded APKs do not inherit browser storage.

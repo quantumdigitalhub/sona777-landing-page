@@ -2,6 +2,7 @@ import { Clock3, ArrowUpRight, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { useLanguage } from "@/lib/language";
+import { DownloadLink } from "@/components/DownloadLink";
 import { type LiveMarket } from "@/lib/results";
 
 export function MarketCard({
@@ -63,12 +64,12 @@ export function MarketCard({
       <div className="flex gap-2 border-t bg-muted/50 px-4 py-3">
         {chartButton}
         <Button asChild size="sm" className="shadow-none">
-          <Link
-            to="/download"
+          <DownloadLink
+            placement="other"
             aria-label={`${t("Download app for", "ऐप डाउनलोड करें:")} ${market.name}`}
           >
             <ArrowUpRight />
-          </Link>
+          </DownloadLink>
         </Button>
       </div>
     </article>

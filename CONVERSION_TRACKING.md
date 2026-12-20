@@ -1,4 +1,4 @@
-# Raja567 conversion tracking — developer handoff
+# Madhur 777 conversion tracking — developer handoff
 
 ## What is measured
 
@@ -11,14 +11,14 @@
 ## Required Android/backend work
 
 1. Generate and persist a random `installation_id` UUID on first launch. Do not use hardware/advertising identifiers.
-2. Add an **optional installation reference** field during onboarding. The website displays the click UUID with a copy control when a real APK is available. Validate the UUID and pass it to your backend; never block onboarding if missing. Persist it with the installation and forward it on registration.
-3. A sideload APK does **not** automatically inherit browser cookies, session storage or URL parameters. Do not assume Play Install Referrer works for this direct APK. Manual reference transfer is the current attribution mechanism; users who skip it remain unattributed. Automatic deferred attribution requires a separate agreed distribution/deep-link solution.
+2. Add an **optional installation reference** field during onboarding. Direct-download buttons record the click UUID in browser session storage; no reference copy control is currently displayed. Validate the UUID and pass it to your backend; never block onboarding if missing. Persist it with the installation and forward it on registration.
+3. A sideload APK does **not** automatically inherit browser cookies, session storage or URL parameters. Do not assume Play Install Referrer works for this direct APK. The direct-download flow has no reference-transfer UI, so app events must use `click_id: null` unless a reference was explicitly transferred through a separately implemented mechanism. Automatic deferred attribution requires a separate agreed distribution/deep-link solution.
 4. Backend sends the events below and retries transient failures, reusing `event_id`. First-open should be emitted when first launch is actually observed, not when an APK is requested. Registration must represent account creation, not login or reinstalls.
 5. Never embed `CONVERSION_WEBHOOK_SECRET` in the APK, JavaScript, or a public URL. Keep the same shared secret in both trusted backends. The secure secret form already stores the website side.
 
 ## Callback contract
 
-POST to `/api/public/conversions` on Raja567's deployed production domain. Use the address assigned to the `raja567-landing` Cloudflare Pages project once it is created. Configure `SUPABASE_SERVICE_ROLE_KEY` and `CONVERSION_WEBHOOK_SECRET` in that project's production environment before callbacks can be accepted. No browser CORS access is provided: this is backend-to-backend.
+POST to `/api/public/conversions` on Madhur 777's deployed production domain. Use the address assigned to the `madhur777-landing` Cloudflare Pages project once it is created. Configure `SUPABASE_SERVICE_ROLE_KEY` and `CONVERSION_WEBHOOK_SECRET` in that project's production environment before callbacks can be accepted. No browser CORS access is provided: this is backend-to-backend.
 
 Headers:
 - `Content-Type: application/json`

@@ -3,7 +3,7 @@ export function renderErrorPage(): string {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>This page didn't load | Raja567</title>
+    <title>This page didn't load | Madhur 777</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
       body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fffcf7; color: #321822; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }

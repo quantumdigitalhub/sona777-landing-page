@@ -8,8 +8,8 @@ export const Route = createFileRoute("/charts/$slug")({
   loader: ({ context }) => context.queryClient.ensureQueryData(resultsQueryOptions),
   head: ({ params }) => {
     const name = params.slug.replace(/-/g, " ");
-    const title = `${name} Market Chart | Raja567`;
-    const description = `View the chart and latest published results for ${name} on Raja567.`;
+    const title = `${name} Market Chart | Madhur 777`;
+    const description = `View the chart and latest published results for ${name} on Madhur 777.`;
     return {
       meta: [
         { title },

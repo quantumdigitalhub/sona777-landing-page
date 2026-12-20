@@ -1,0 +1,16 @@
+{
+  "name": "madhur777-landing-router",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-12",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "madhurmatkaapp.net/", "zone_name": "madhurmatkaapp.net" },
+    { "pattern": "madhurmatkaapp.net/blog*", "zone_name": "madhurmatkaapp.net" },
+    { "pattern": "madhurmatkaapp.net/charts*", "zone_name": "madhurmatkaapp.net" },
+    { "pattern": "madhurmatkaapp.net/assets/*", "zone_name": "madhurmatkaapp.net" },
+    { "pattern": "madhurmatkaapp.net/_serverFn/*", "zone_name": "madhurmatkaapp.net" },
+    { "pattern": "madhurmatkaapp.net/favicon.svg", "zone_name": "madhurmatkaapp.net" },
+    { "pattern": "madhurmatkaapp.net/robots.txt", "zone_name": "madhurmatkaapp.net" }
+  ]
+}
